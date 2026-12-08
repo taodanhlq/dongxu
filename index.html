@@ -114,7 +114,7 @@ async function play(){
     });
     tone(500+Math.random()*300,.1,.15);
     await sleep(dur+40);
-    if(L===2&&k+1===Math.round(swaps*.7))return scare();
+    if(L===2&&k+1===Math.round(swaps*.4))return scare();
   }
   state='pick';msg.textContent='Đồng xu ở cốc nào? Chạm để mở.';
 }

@@ -114,15 +114,12 @@ async function play(){
     });
     tone(500+Math.random()*300,.1,.15);
     await sleep(dur+40);
+    if(L===2&&k+1===Math.round(swaps*.7))return scare();
   }
   state='pick';msg.textContent='Đồng xu ở cốc nào? Chạm để mở.';
 }
 
-async function pick(i){
-  if(state!=='pick')return;state='done';audio();
-  if(L===2){
-    lift(i,true,.15);
-    await sleep(150);
+async function scare(){
     $('scare').hidden=false;scream();
     try{navigator.vibrate&&navigator.vibrate([500,80,500])}catch(e){}
     await sleep(1800);
@@ -132,7 +129,10 @@ async function pick(i){
     try{navigator.vibrate&&navigator.vibrate(900)}catch(e){}
     await sleep(1600);
     $('ghost').hidden=true;$('after').hidden=false;
-  }else if(i===ball){
+}
+function pick(i){
+  if(state!=='pick')return;state='done';audio();
+  if(i===ball){
     showCoin(i);lift(i,true);L++;
     msg.textContent=`Chuẩn! Màn ${L+1} có ${levels[L].n} cốc, ${L===2?'xáo siêu nhanh':'nhìn kỹ hơn'} nhé!`;
     ask(`Sang màn ${L+1}`);
